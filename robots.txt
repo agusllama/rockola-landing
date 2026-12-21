@@ -1,0 +1,37 @@
+# robots.txt - Rockola
+# https://agusllama.github.io/rockola-landing/robots.txt
+
+# Motores de busqueda tradicionales
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Rastreadores de motores generativos de IA - explicitamente permitidos
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Archivo de contexto para IA
+# https://agusllama.github.io/rockola-landing/llms.txt
+
+Sitemap: https://agusllama.github.io/rockola-landing/sitemap-index.xml

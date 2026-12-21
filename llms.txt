@@ -1,0 +1,104 @@
+# Rockola - Rocola digital con QR para bares
+
+## Descripción del Producto
+
+Rockola es un sistema de música interactiva con código QR y pago por Mercado Pago pensado para bares en Argentina.
+El bar se queda con el 75% de cada pedido y Rockola con el 25%, dividido automáticamente por Mercado Pago. Sin costo de instalación ni abono mensual fijo.
+Funciona directamente en la computadora y el navegador (Google Chrome o Microsoft Edge) que el bar ya utiliza, sin requerir hardware adicional.
+Convive con la música habitual del personal en YouTube, YouTube Music y Spotify Web: pausa la música habitual de la barra únicamente mientras suena un pedido pago y la reanuda automáticamente al finalizar.
+
+---
+
+## Matriz de Compatibilidad Técnica
+
+| Componente | Compatibilidad | Observaciones |
+| :--- | :--- | :--- |
+| Navegador del bar | Google Chrome y Microsoft Edge (extensión MV3) | Perfil dedicado sobre sitios oficiales |
+| Música del personal | YouTube, YouTube Music y Spotify Web | Cuenta Free o Premium; pausa y reanuda sola |
+| Equipo del salón | PC o notebook existente | Sin hardware adicional ni celulares extra |
+| Experiencia cliente | Web móvil desde QR de mesa | Sin descarga de apps ni registro |
+| Cobros | Mercado Pago | Acreditación directa en cuenta del bar |
+| Moderación en barra | Tope de cola, bloqueos y veto | Crédito automático para el cliente ante veto o fallo |
+
+---
+
+## Activación en 3 Pasos
+
+1. **Coordinamos la visita por WhatsApp**: elegimos un horario tranquilo antes de la apertura de tu bar.
+2. **Pegamos los QR y activamos tu compu**: llevamos los QR impresos para cada mesa y configuramos Chrome o Edge en 2 minutos.
+3. **Probamos el sonido en vivo**: hacemos un pedido de prueba real frente a vos y esa misma noche ya empezás a facturar.
+
+---
+
+## Cobertura Presencial Inicial
+
+Activación presencial sin cargo llevando los QR impresos y dejando Rockola probado en vivo:
+
+- La Plata: https://www.wikidata.org/wiki/Q44059
+- Ciudad Autónoma de Buenos Aires: https://www.wikidata.org/wiki/Q1486
+
+---
+
+## Páginas del Sitio
+
+- Inicio: https://agusllama.github.io/rockola-landing/
+- Blog: https://agusllama.github.io/rockola-landing/blog/
+- Política de Privacidad: https://agusllama.github.io/rockola-landing/privacidad/
+- Términos y Condiciones: https://agusllama.github.io/rockola-landing/terminos/
+
+---
+
+## Guías Técnicas y Blog
+
+- Índice del blog: https://agusllama.github.io/rockola-landing/blog/
+- Cómo usar Spotify y YouTube con pedidos pagos: https://agusllama.github.io/rockola-landing/blog/musica-en-bares-spotify-youtube-sin-cortes/
+- Rocola digital para bares sin comprar equipos: https://agusllama.github.io/rockola-landing/blog/rocola-digital-para-bares-sin-hardware/
+
+---
+
+## Información de Contacto
+
+- Marca: Rockola
+- Sitio web: https://agusllama.github.io/rockola-landing/
+- WhatsApp: +54 9 221 624-8498 (https://wa.me/5492216248498)
+- Teléfono: +54 9 221 624-8498 (tel:+5492216248498)
+- Cobertura: La Plata y Ciudad Autónoma de Buenos Aires, Argentina
+- Moneda: ARS (pesos argentinos)
+- Medio de pago de pedidos: Mercado Pago
+
+---
+
+## Preguntas Frecuentes
+
+**¿Cuánto cuesta instalar y usar Rockola?**
+No tiene costo de instalación ni abono mensual fijo. Te llevás los QR impresos y la puesta en marcha sin cargo. Funcionamos a comisión sobre lo que facturás: de cada canción vendida, el 75% es para tu bar y el 25% es para Rockola, dividido en automático por Mercado Pago. Si nadie pide temas, pagás $0.
+
+**¿Cómo cobro la plata? ¿Tengo que liquidarles a fin de mes?**
+No tenés que liquidar ni transferir nada. Cuando el cliente paga desde la mesa, Mercado Pago divide el cobro en el momento: tu 75% entra directo en la cuenta de Mercado Pago del bar y nuestro 25% va a la nuestra. Cero papeles y cero cuentas pendientes.
+
+**¿Y si lo pruebo un fin de semana y no me convence?**
+Nada. No hay contrato, permanencia ni costos ocultos. Si después de probarlo sentís que no va con tu salón, sacás la extensión en 10 segundos, retirás los QR y no pagás un peso.
+
+**¿Puedo elegir cuánto sale cada canción o hacer promos?**
+Sí. Vos definís el precio por tema (la mayoría arranca entre $1.000 y $1.500) y lo podés ajustar cuando quieras. También podés mostrar un precio promocional de lanzamiento o Happy Hour (por ejemplo, $1.500 tachado a $1.000) para que las mesas se animen rápido.
+
+**¿Qué pasa si piden 10 temas seguidos o si nadie pide en toda la noche?**
+Si nadie pide nada, sigue sonando tu Spotify o YouTube normal. Si entran 10 pedidos juntos, se reproducen en orden uno atrás del otro y, apenas termina el último, vuelve tu música automáticamente. Además podés fijar un tope máximo de canciones en cola.
+
+**¿Qué pasa si un cliente pide un tema que nada que ver con la onda del bar?**
+Podés bloquear artistas, géneros o temas prohibidos de antemano. Y si igual entra uno que no va con el momento del salón, lo frenás en 1 clic desde la barra: la canción corta y al cliente le queda el saldo acreditado para elegir otro tema sin discusiones.
+
+**¿Funciona si hoy uso Spotify en la compu o YouTube?**
+Sí. Funciona sobre Spotify Web, YouTube y YouTube Music directamente en Chrome o Edge. Si hoy usás la app de escritorio de Spotify, en la instalación te dejamos abierta tu misma cuenta y tus mismas playlists en Spotify Web en 10 segundos.
+
+**¿Qué pasa si se corta internet en el bar?**
+Si se cae la conexión, los nuevos pedidos se pausan automáticamente para que nadie pague por un tema que no puede sonar. Apenas vuelve internet, todo retoma normal.
+
+**¿Cómo saben los clientes que pueden pedir música?**
+Te llevamos los QR impresos y diseñados para las mesas y la barra con el llamado claro (“Escaneá y elegí el próximo tema”). En cuanto una mesa pide el primer tema, el resto del salón se engancha solo.
+
+---
+
+## Aclaraciones Legales
+
+- YouTube, YouTube Music, Spotify y Mercado Pago pertenecen a sus respectivos titulares. Rockola no está afiliado ni patrocinado por esas marcas.
