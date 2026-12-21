@@ -1,0 +1,35 @@
+{
+  "name": "rockola-landing",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "node --experimental-strip-types test-reviews.mjs",
+    "audit": "node audit.cjs",
+    "audit:contrast": "node scripts/audit-contrast.cjs",
+    "audit:spell": "node scripts/audit-spell.cjs",
+    "audit:axe": "node scripts/audit-axe.cjs",
+    "audit:lh": "node scripts/audit-lighthouse.cjs",
+    "audit:all": "npm run build && npm test && npm run audit && npm run audit:contrast && npm run audit:spell && npm run audit:axe",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@cspell/dict-es-es": "^2.3.5",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "axe-core": "^4.10.3",
+    "cspell": "^8.17.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

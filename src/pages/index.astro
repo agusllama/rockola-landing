@@ -1,0 +1,374 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ReviewsMarquee from '../components/ReviewsMarquee.astro';
+import HeroMockup from '../components/HeroMockup.astro';
+import FlowMockups from '../components/FlowMockups.astro';
+import IncomeCalculator from '../components/IncomeCalculator.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { contactWhatsappUrl, displayPhone, siteUrl, whatsappNumber } from '../config/site';
+import { HOME_FAQS } from '../data/faqs';
+import { waClickHandler } from '../lib/tracking';
+
+const title = 'Rockola | Rocola digital con QR para bares en Argentina';
+const description =
+  'Tu compu ya es la rocola. Tus clientes piden canciones desde el QR de su mesa, pagan con Mercado Pago y tu música vuelve sola. La Plata y CABA.';
+const canonicalUrl = `${siteUrl}/`;
+
+const controlCards = [
+  {
+    title: 'Cero trabajo para la barra',
+    text: 'El cliente busca el tema, paga con Mercado Pago y el sistema lo reproduce solo. Sin manejar efectivo, sin dar vuelto y sin frenar al bartender.',
+  },
+  {
+    title: 'Cuidás la onda de tu bar',
+    text: 'Definís tope de cola y bloqueás géneros, artistas o canciones de antemano. Si igual entra un tema que no va con el clima, lo frenás en 1 clic y al cliente le queda el saldo para elegir otro.',
+  },
+  {
+    title: 'Audio limpio de estudio',
+    text: 'Reproduce versiones oficiales con volumen nivelado. Evitás intros eternas de videoclips, cortes bruscos o bajones de sonido.',
+  },
+  {
+    title: 'Tu música sigue siendo tuya',
+    text: 'Desde la barra cambiás de playlist, radio o artista cuando quieras en Spotify Web, YouTube o YouTube Music. Rockola solo interviene cuando hay un pedido pago.',
+  },
+  {
+    title: 'Sin comprar un solo cable',
+    text: 'Funciona como una extensión liviana en Chrome o Edge sobre la computadora y el equipo de sonido que tu bar ya usa hoy.',
+  },
+];
+
+const nightScenarios = [
+  {
+    label: 'Si nadie pide nada',
+    text: 'Sigue sonando tu Spotify o YouTube normal. Rockola queda en espera sin interferir.',
+  },
+  {
+    label: 'Si una mesa pide un tema',
+    text: 'Tu música se pausa sola, suena el pedido pago y apenas termina se reanuda tu playlist donde había quedado.',
+  },
+  {
+    label: 'Si piden 10 temas seguidos',
+    text: 'Se arman en cola automáticamente. Suenan los 10 en orden uno tras otro y, cuando termina el último, vuelve la música del bar.',
+  },
+];
+
+const comparisonRows = [
+  {
+    title: 'Ingresos por música',
+    today: '$0. Pagás cuentas y pasás música gratis toda la noche.',
+    rockola: 'Te quedás con el 75% de cada pedido directo en tu Mercado Pago.',
+  },
+  {
+    title: 'Costos fijos y equipos',
+    today: 'Tu PC actual (o alquilar máquinas físicas caras).',
+    rockola: '$0 de instalación y $0 de abono. Usás tu misma PC con Chrome o Edge.',
+  },
+  {
+    title: 'Atención en barra',
+    today: 'Clientes pidiendo temas en la barra o interrumpiendo al personal.',
+    rockola: 'Autogestión 100% desde el QR de cada mesa.',
+  },
+  {
+    title: 'Música habitual y calidad',
+    today: 'Cortes manuales o intros largas de videoclips.',
+    rockola: 'Pausa y reanuda sola tu playlist. Audio de estudio nivelado.',
+  },
+  {
+    title: 'Control del ambiente',
+    today: 'O nadie elige, o perdés control de lo que suena.',
+    rockola: 'Bloqueo de artistas, tope de cola y freno en 1 clic con saldo al cliente.',
+  },
+];
+
+const installSteps = [
+  {
+    title: 'Coordinamos la visita por WhatsApp',
+    text: 'Elegimos un horario tranquilo antes de la apertura de tu bar.',
+  },
+  {
+    title: 'Pegamos los QR y activamos tu compu',
+    text: 'Llevamos los QR impresos para cada mesa y configuramos Chrome o Edge en 2 minutos.',
+  },
+  {
+    title: 'Probamos el sonido en vivo',
+    text: 'Hacemos un pedido de prueba real frente a vos y esa misma noche ya empezás a facturar.',
+  },
+];
+
+const conditions = [
+  {
+    term: 'Instalación y QR impresos',
+    detail: '$0 (bonificado en La Plata y CABA).',
+  },
+  {
+    term: 'Abono mensual fijo',
+    detail: '$0. Si una semana no se pide ningún tema, no pagás nada.',
+  },
+  {
+    term: 'Cómo se reparte cada canción',
+    detail: '75% para tu bar · 25% comisión Rockola (división automática en Mercado Pago).',
+  },
+  {
+    term: 'Qué necesitás',
+    detail: 'Tu compu actual (Chrome o Edge) y tu cuenta de Mercado Pago. Sin permanencia.',
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  isHomepage={true}
+  faq={true}
+  trackingPage="home"
+>
+  <section class="rk-hero" aria-labelledby="hero-title">
+    <picture class="rk-hero-scene" aria-hidden="true">
+      <source
+        media="(max-width: 47.99rem)"
+        srcset="/images/hero-bar-mobile.webp"
+        type="image/webp"
+        width="750"
+        height="1000"
+      />
+      <img
+        class="rk-hero-scene-img"
+        src="/images/hero-bar-desktop.webp"
+        alt=""
+        width="1600"
+        height="1000"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+      />
+    </picture>
+    <div class="rk-hero-scrim" aria-hidden="true"></div>
+
+    <div class="rk-shell rk-hero-inner">
+      <div class="rk-hero-folio">
+        <span>Bares y cervecerías</span>
+        <span class="rk-hero-folio-rule" aria-hidden="true"></span>
+        <span>La Plata y CABA</span>
+      </div>
+
+      <div class="rk-hero-stage">
+        <div class="rk-hero-copy">
+          <h1 id="hero-title" class="rk-h1">Facturá con la música de tu bar.</h1>
+          <p class="rk-lead">
+            Tus clientes escanean el QR de la mesa, eligen el próximo tema y pagan por Mercado Pago.
+          </p>
+          <a
+            class="rk-btn-primary rk-hero-cta"
+            href={contactWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick={waClickHandler('home', 'hero')}
+            data-sticky-hide
+          >
+            <WhatsAppIcon size={20} class="rk-wa-icon" />
+            <span>Coordinar visita por WhatsApp</span>
+          </a>
+
+          <dl class="rk-hero-ledger">
+            <div class="rk-hero-fact">
+              <dt>Instalación y QR</dt>
+              <dd>Sin cargo en 2 min</dd>
+            </div>
+            <div class="rk-hero-fact">
+              <dt>Abono fijo</dt>
+              <dd>$0 por mes</dd>
+            </div>
+            <div class="rk-hero-fact">
+              <dt>Sin equipos</dt>
+              <dd>Usás tu misma PC</dd>
+            </div>
+          </dl>
+        </div>
+
+        <HeroMockup />
+      </div>
+    </div>
+  </section>
+
+  <IncomeCalculator />
+
+  <section id="como-funciona" class="rk-band" aria-labelledby="como-funciona-title">
+    <div class="rk-shell">
+      <div class="rk-section-head">
+        <h2 id="como-funciona-title" class="rk-h2">Del QR de la mesa al parlante, en automático.</h2>
+        <p class="rk-lead">
+          El cliente no baja ninguna app ni crea cuentas. Y tu música de fondo nunca queda en
+          silencio.
+        </p>
+      </div>
+
+      <FlowMockups />
+
+      <div class="rk-night">
+        <h3 class="rk-h3">Así convive con la música de tu bar</h3>
+        <ul class="rk-night-grid">
+          {nightScenarios.map((scenario) => (
+            <li class="rk-night-card">
+              <p class="rk-night-label">{scenario.label}</p>
+              <p class="rk-body">{scenario.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="control" class="rk-band rk-band--elevated" aria-labelledby="control-title">
+    <div class="rk-shell">
+      <div class="rk-section-head">
+        <h2 id="control-title" class="rk-h2">Vos mantenés el control. Tu barra no suma trabajo.</h2>
+        <p class="rk-lead">
+          Pensado para la dinámica real de un salón lleno: cero vueltas para tu equipo y cero
+          sorpresas en los parlantes.
+        </p>
+      </div>
+
+      <div class="rk-control-grid">
+        {controlCards.map((card, index) => (
+          <article class={`rk-control-card${index === 0 ? ' rk-control-card--wide' : ''}`}>
+            <h3 class="rk-h3">{card.title}</h3>
+            <p class="rk-body">{card.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ReviewsMarquee />
+
+  <section id="comparativa" class="rk-band rk-band--elevated" aria-labelledby="comparativa-title">
+    <div class="rk-shell">
+      <div class="rk-section-head">
+        <h2 id="comparativa-title" class="rk-h2">Lo que pasa hoy vs. tu bar con Rockola</h2>
+        <p class="rk-lead">
+          Misma compu, mismos parlantes, distinto resultado al cierre de caja.
+        </p>
+      </div>
+
+      <div class="rk-compare">
+        {comparisonRows.map((row) => (
+          <article class="rk-compare-row">
+            <h3 class="rk-compare-criterion">{row.title}</h3>
+            <dl class="rk-compare-pair">
+              <div class="rk-compare-cell">
+                <dt>Hoy en tu bar</dt>
+                <dd>{row.today}</dd>
+              </div>
+              <div class="rk-compare-cell rk-compare-cell--rockola">
+                <dt>Con Rockola</dt>
+                <dd>{row.rockola}</dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="instalacion" class="rk-band" aria-labelledby="instalacion-title">
+    <div class="rk-shell">
+      <div class="rk-section-head">
+        <h2 id="instalacion-title" class="rk-h2">Vamos a tu bar y lo dejamos andando en 2 minutos.</h2>
+        <p class="rk-lead">
+          Instalación presencial sin cargo en La Plata y CABA. No tenés que configurar nada por tu
+          cuenta.
+        </p>
+      </div>
+
+      <ol class="rk-install-steps">
+        {installSteps.map((step) => (
+          <li class="rk-install-step">
+            <div class="rk-install-step-content">
+              <h3 class="rk-h3">{step.title}</h3>
+              <p class="rk-body">{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="rk-conditions">
+        <h3 class="rk-h3">Cero riesgo: solo ganamos si tu bar factura</h3>
+        <dl class="rk-condition-grid">
+          {conditions.map((item) => (
+            <div class="rk-condition">
+              <dt>{item.term}</dt>
+              <dd>{item.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas" class="rk-band rk-band--elevated" aria-labelledby="preguntas-title">
+    <div class="rk-shell rk-faq-layout">
+      <div class="rk-faq-intro">
+        <h2 id="preguntas-title" class="rk-h2">Preguntas frecuentes</h2>
+        <p class="rk-body">Las dudas más comunes antes de instalarlo en el salón.</p>
+      </div>
+
+      <div class="rk-faq">
+        {HOME_FAQS.map((item) => (
+          <details name="faq-home">
+            <summary>
+              <span>{item.question}</span>
+              <svg
+                class="rk-faq-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 5V19M5 12H19"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </summary>
+            <p class="rk-faq-answer">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="rk-band rk-sticky-clearance" aria-labelledby="contacto-title">
+    <div class="rk-shell">
+      <div class="rk-closing-well" data-sticky-hide>
+        <h2 id="contacto-title" class="rk-h2">
+          Este fin de semana tu música ya puede empezar a facturar.
+        </h2>
+        <p class="rk-lead">
+          Sin costo de instalación ni abono fijo. Escribinos por WhatsApp, te sacamos cualquier duda
+          en 2 minutos y coordinamos la visita a tu salón en La Plata o CABA.
+        </p>
+        <div class="rk-closing-action">
+          <a
+            class="rk-btn-primary"
+            href={contactWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick={waClickHandler('home', 'closing')}
+          >
+            <WhatsAppIcon size={20} class="rk-wa-icon" />
+            <span>Coordinar visita por WhatsApp</span>
+          </a>
+          <p class="rk-closing-phone">
+            <a class="rk-phone-link" href={`tel:+${whatsappNumber}`}>{displayPhone}</a>{' '}
+            <span aria-hidden="true">·</span>{' '}
+            <span>Respuesta directa</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

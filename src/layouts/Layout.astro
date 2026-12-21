@@ -1,0 +1,201 @@
+---
+/**
+ * src/layouts/Layout.astro
+ * Shell semantico principal: HTML5 limpio, header compacto, un solo main,
+ * footer minimalista con <address> y barra flotante inteligente en mobile.
+ */
+import SEOHead from '../components/SEOHead.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { businessName, contactWhatsappUrl, displayPhone, whatsappNumber } from '../config/site';
+import { waClickHandler } from '../lib/tracking';
+import '../styles/global.css';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface ArticleData {
+  headline: string;
+  datePublished: string;
+  dateModified?: string;
+  authorName?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  ogImage?: string;
+  isHomepage?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  article?: ArticleData;
+  noindex?: boolean;
+  faq?: boolean;
+  trackingPage?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalUrl,
+  ogImage,
+  isHomepage = false,
+  breadcrumbs,
+  article,
+  noindex = false,
+  faq = false,
+  trackingPage = isHomepage ? 'home' : 'internal',
+} = Astro.props;
+
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090D" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <style is:global>html, body { overflow-x: clip; }</style>
+    <SEOHead
+      title={title}
+      description={description}
+      canonicalUrl={canonicalUrl}
+      ogImage={ogImage}
+      isHomepage={isHomepage}
+      breadcrumbs={breadcrumbs}
+      article={article}
+      noindex={noindex}
+      faq={faq}
+    />
+  </head>
+  <body>
+    <header class="rk-header">
+      <div class="rk-shell rk-header-inner">
+        <a class="rk-wordmark" href="/" aria-label="Rockola, ir al inicio">
+          <span>{businessName}</span>
+          <svg
+            class="rk-wordmark-dot"
+            width="8"
+            height="8"
+            viewBox="0 0 8 8"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="4" cy="4" r="3.5" fill="var(--color-accent)" />
+          </svg>
+        </a>
+
+        <a
+          class="rk-header-wa"
+          href={contactWhatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick={waClickHandler(trackingPage, 'header')}
+        >
+          <WhatsAppIcon size={16} />
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="rk-footer">
+      <div class="rk-shell rk-footer-main">
+        <address class="rk-footer-brand">
+          <a class="rk-wordmark" href="/" aria-label="Rockola, volver al inicio">
+            <span>{businessName}</span>
+            <svg
+              class="rk-wordmark-dot"
+              width="8"
+              height="8"
+              viewBox="0 0 8 8"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="4" cy="4" r="3.5" fill="var(--color-accent)" />
+            </svg>
+          </a>
+          <p class="rk-meta">La Plata y CABA</p>
+          <a class="rk-footer-phone" href={`tel:+${whatsappNumber}`}>{displayPhone}</a>
+        </address>
+
+        <nav aria-label="Guías para bares" class="rk-footer-nav">
+          <a class="rk-footer-link" href="/blog/">Guías para bares</a>
+        </nav>
+      </div>
+
+      <div class="rk-shell rk-footer-legal">
+        <p>{businessName}, {year}. La Plata y Ciudad Autónoma de Buenos Aires, Argentina.</p>
+        <p class="rk-footer-legal-links">
+          <a href="/privacidad/">Privacidad</a>
+          <span aria-hidden="true">·</span>
+          <a href="/terminos/">Términos</a>
+        </p>
+      </div>
+    </footer>
+
+    <aside
+      id="mobile-sticky-bar"
+      class="rk-sticky-bar"
+      data-visible="false"
+      aria-label="Contacto rápido por WhatsApp"
+    >
+      <div class="rk-sticky-bar-inner">
+        <a
+          href={contactWhatsappUrl}
+          class="rk-btn-primary rk-btn-pill"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick={waClickHandler(trackingPage, 'sticky-bar')}
+        >
+          <WhatsAppIcon size={20} class="rk-wa-icon" />
+          <span>Coordinar visita por WhatsApp</span>
+        </a>
+      </div>
+    </aside>
+
+    <script is:inline>
+      (function () {
+        var bar = document.getElementById('mobile-sticky-bar');
+        if (!bar) return;
+        var hideTargets = document.querySelectorAll('[data-sticky-hide]');
+        var intersecting = new Set();
+        var isVisible = false;
+
+        function apply() {
+          var shouldShow = window.scrollY > 80 && intersecting.size === 0;
+          if (shouldShow === isVisible) return;
+          isVisible = shouldShow;
+          bar.setAttribute('data-visible', isVisible ? 'true' : 'false');
+        }
+
+        if ('IntersectionObserver' in window && hideTargets.length) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) intersecting.add(entry.target);
+                else intersecting.delete(entry.target);
+              });
+              apply();
+            },
+            { threshold: 0.01 }
+          );
+          hideTargets.forEach(function (target) {
+            io.observe(target);
+          });
+        }
+
+        window.addEventListener('scroll', apply, { passive: true });
+        apply();
+      })();
+    </script>
+  </body>
+</html>

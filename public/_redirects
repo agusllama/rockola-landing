@@ -1,0 +1,4 @@
+# Cloudflare Pages / Static Assets — Redirecciones HTTP 301
+# Agregar reglas aqui al renombrar o consolidar slugs publicados.
+# Ejemplo:
+# /ruta-vieja /ruta-nueva/ 301

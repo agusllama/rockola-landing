@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { contactWhatsappUrl, siteUrl } from '../config/site';
+import { waClickHandler } from '../lib/tracking';
+
+const title = 'Página no encontrada | Rockola';
+const description =
+  'La dirección que buscabas no existe. Volvé al inicio de Rockola o escribinos por WhatsApp para instalarla en tu bar.';
+const canonicalUrl = `${siteUrl}/404.html`;
+const waHref = contactWhatsappUrl;
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  noindex={true}
+  trackingPage="404"
+>
+  <section class="rk-shell rk-prose-wrap" aria-labelledby="error-title">
+    <h1 id="error-title" class="rk-h1">Página no encontrada.</h1>
+    <p class="rk-lead" style="margin-top: var(--space-md);">
+      La dirección que intentaste abrir no existe o cambió de lugar.
+    </p>
+
+    <div id="smart-suggestion" class="rk-suggestion" hidden role="status">
+      <p class="rk-h3">Quizás estabas buscando esta sección</p>
+      <p id="smart-suggestion-text" class="rk-body">
+        Encontramos una página relacionada con la dirección que ingresaste.
+      </p>
+      <a id="smart-suggestion-link" class="rk-btn-quiet" href="/">Ir al inicio</a>
+    </div>
+
+    <div class="rk-hero-actions" style="margin-top: var(--space-xl);">
+      <a class="rk-btn-primary" href="/">Volver al inicio</a>
+      <a
+        class="rk-btn-quiet"
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick={waClickHandler('404', 'primary-cta')}
+      >
+        Escribir por WhatsApp
+      </a>
+    </div>
+
+    <nav class="rk-error-links" aria-label="Secciones disponibles">
+      <a class="rk-footer-link" href="/blog/">Guías del blog</a>
+      <a class="rk-footer-link" href="/#como-funciona">Cómo funciona</a>
+      <a class="rk-footer-link" href="/privacidad/">Privacidad</a>
+      <a class="rk-footer-link" href="/terminos/">Términos</a>
+    </nav>
+  </section>
+
+  <script is:inline>
+    (function () {
+      try {
+        var path = window.location.pathname.toLowerCase();
+        var routes = [
+          { pattern: 'sadaic', target: '/blog/sadaic-aadi-capif-bares-musica-argentina/', label: 'Guía sobre SADAIC y AADI-CAPIF en bares' },
+          { pattern: 'aadi', target: '/blog/sadaic-aadi-capif-bares-musica-argentina/', label: 'Guía sobre SADAIC y AADI-CAPIF en bares' },
+          { pattern: 'spotify', target: '/blog/musica-en-bares-spotify-youtube-sin-cortes/', label: 'Cómo usar Spotify y YouTube con pedidos pagos' },
+          { pattern: 'youtube', target: '/blog/musica-en-bares-spotify-youtube-sin-cortes/', label: 'Cómo usar Spotify y YouTube con pedidos pagos' },
+          { pattern: 'hardware', target: '/blog/rocola-digital-para-bares-sin-hardware/', label: 'Rocola digital para bares sin comprar equipos' },
+          { pattern: 'blog', target: '/blog/', label: 'Guías para bares' },
+          { pattern: 'guia', target: '/blog/', label: 'Guías para bares' },
+          { pattern: 'priv', target: '/privacidad/', label: 'Política de Privacidad' },
+          { pattern: 'term', target: '/terminos/', label: 'Términos y Condiciones' },
+          { pattern: 'preg', target: '/#preguntas', label: 'Preguntas frecuentes' },
+          { pattern: 'faq', target: '/#preguntas', label: 'Preguntas frecuentes' },
+          { pattern: 'comp', target: '/#comparativa', label: 'Comparativa técnica' },
+          { pattern: 'instalar', target: '/#instalacion', label: 'Instalación presencial en La Plata y CABA' },
+        ];
+        for (var i = 0; i < routes.length; i++) {
+          if (path.indexOf(routes[i].pattern) !== -1) {
+            var box = document.getElementById('smart-suggestion');
+            var text = document.getElementById('smart-suggestion-text');
+            var link = document.getElementById('smart-suggestion-link');
+            if (box && text && link) {
+              text.textContent = 'Detectamos una coincidencia con "' + routes[i].label + '".';
+              link.setAttribute('href', routes[i].target);
+              link.textContent = 'Ir a ' + routes[i].label;
+              box.removeAttribute('hidden');
+            }
+            break;
+          }
+        }
+      } catch (e) {
+        // Fallback silencioso
+      }
+    })();
+  </script>
+</Layout>

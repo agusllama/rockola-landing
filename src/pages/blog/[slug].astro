@@ -1,0 +1,131 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ReviewsMarquee from '../../components/ReviewsMarquee.astro';
+import { contactWhatsappUrl, siteUrl } from '../../config/site';
+import { waClickHandler } from '../../lib/tracking';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.data.slug || post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const postSlug = d.slug || post.id;
+
+const canonicalUrl = `${siteUrl}/blog/${postSlug}/`;
+const title = `${d.title} | Rockola`;
+const description = d.description;
+
+const articleWaHref = contactWhatsappUrl;
+
+const breadcrumbs = [
+  { name: 'Inicio', url: `${siteUrl}/` },
+  { name: 'Blog', url: `${siteUrl}/blog/` },
+  { name: d.title, url: canonicalUrl },
+];
+
+const articleData = {
+  headline: d.title,
+  datePublished: d.date,
+  dateModified: d.dateModified || d.date,
+  authorName: d.author,
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  ogImage={d.image}
+  breadcrumbs={breadcrumbs}
+  article={articleData}
+  trackingPage={`blog-${postSlug}`}
+>
+  <article>
+    <header class="rk-shell rk-article-header">
+      <nav class="rk-breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/">Blog</a>
+        <span aria-hidden="true">/</span>
+        <span class="rk-breadcrumb-current" aria-current="page">{d.title}</span>
+      </nav>
+
+      <h1 class="rk-h1 rk-article-title">{d.title}</h1>
+      <p class="rk-lead">{d.description}</p>
+
+      <dl class="rk-article-meta">
+        <div>
+          <dt>Categoría</dt>
+          <dd>{d.category}</dd>
+        </div>
+        <div>
+          <dt>Lectura</dt>
+          <dd>{d.readTime}</dd>
+        </div>
+        <div>
+          <dt>Autor</dt>
+          <dd>{d.author}</dd>
+        </div>
+        <div>
+          <dt>Publicado</dt>
+          <dd><time datetime={d.date}>{d.date}</time></dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="rk-shell rk-prose-wrap">
+      <div class="rk-article-content">
+        <Content />
+      </div>
+
+      <aside class="rk-article-cta" aria-label="Contacto comercial">
+        <p class="rk-h3">¿Querés probar Rockola en tu bar?</p>
+        <p class="rk-body">
+          Vamos en persona en La Plata y CABA, llevamos los QR impresos y dejamos todo andando
+          sobre tu Chrome o Edge sin hardware extra.
+        </p>
+        <a
+          class="rk-btn-primary"
+          href={articleWaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick={waClickHandler(`blog-${postSlug}`, 'in-article')}
+        >
+          Instalar en mi bar
+        </a>
+      </aside>
+
+      <nav class="rk-article-nav" aria-label="Navegación del blog">
+        <a class="rk-footer-link" href="/blog/">Volver al blog</a>
+        <a class="rk-footer-link" href="/">Ir al inicio</a>
+      </nav>
+    </div>
+  </article>
+
+  <div class="rk-sticky-clearance--flush">
+    <ReviewsMarquee />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var tables = document.querySelectorAll('.rk-article-content table');
+      tables.forEach(function (table) {
+        if (table.parentElement && table.parentElement.classList.contains('rk-table-wrap')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'rk-table-wrap';
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', 'Tabla técnica');
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+    })();
+  </script>
+</Layout>

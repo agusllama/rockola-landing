@@ -1,0 +1,126 @@
+---
+const priceOptions = [
+  { value: 1000, label: '$1.000', tag: 'Promo', pressed: false },
+  { value: 1500, label: '$1.500', tag: '', pressed: true },
+  { value: 2000, label: '$2.000', tag: '', pressed: false },
+];
+
+const orderOptions = [
+  { value: 10, label: '10 temas', pressed: false },
+  { value: 20, label: '20 temas', pressed: true },
+  { value: 35, label: '35 temas', pressed: false },
+];
+---
+
+<section id="calculadora" class="rk-band rk-band--elevated" aria-labelledby="calculadora-title">
+  <div class="rk-shell">
+    <div class="rk-section-head">
+      <h2 id="calculadora-title" class="rk-h2">Hoy tu música no te deja un peso.</h2>
+      <p class="rk-lead">
+        Vos definís el precio de cada tema (y podés activar promos de lanzamiento o Happy Hour).
+        Calculá cuánto se lleva tu bar:
+      </p>
+    </div>
+
+    <div class="rk-calc" data-calculator>
+      <div class="rk-calc-controls">
+        <fieldset class="rk-calc-group">
+          <legend>Precio por canción</legend>
+          <div class="rk-calc-pills">
+            {priceOptions.map((option) => (
+              <button
+                type="button"
+                class="rk-calc-pill"
+                data-price-option={option.value}
+                aria-pressed={option.pressed ? 'true' : 'false'}
+              >
+                <span class="rk-calc-pill-main">{option.label}</span>
+                {option.tag && <span class="rk-calc-tag">{option.tag}</span>}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="rk-calc-group">
+          <legend>Pedidos por noche</legend>
+          <div class="rk-calc-pills">
+            {orderOptions.map((option) => (
+              <button
+                type="button"
+                class="rk-calc-pill"
+                data-orders-option={option.value}
+                aria-pressed={option.pressed ? 'true' : 'false'}
+              >
+                <span class="rk-calc-pill-main">{option.label}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="rk-calc-results" aria-live="polite">
+        <div class="rk-calc-result">
+          <p class="rk-calc-result-label">Para tu bar por noche (75%):</p>
+          <p class="rk-calc-result-value" data-result-night>$22.500</p>
+        </div>
+        <div class="rk-calc-result rk-calc-result--month">
+          <p class="rk-calc-result-label">Extra al mes (20 noches):</p>
+          <p class="rk-calc-result-value" data-result-month>$450.000</p>
+        </div>
+      </div>
+
+      <p class="rk-calc-note">
+        Sin abono mensual ni costos fijos. Se acredita directo en tu Mercado Pago (antes de la
+        comisión estándar de MP). Vos cambiás el precio cuando quieras.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-calculator]');
+    if (!root) return;
+
+    var price = 1500;
+    var orders = 20;
+    var formatter = new Intl.NumberFormat('es-AR');
+    var nightEl = root.querySelector('[data-result-night]');
+    var monthEl = root.querySelector('[data-result-month]');
+    var priceButtons = root.querySelectorAll('[data-price-option]');
+    var orderButtons = root.querySelectorAll('[data-orders-option]');
+
+    function money(value) {
+      return '$' + formatter.format(value);
+    }
+
+    function render() {
+      if (!nightEl || !monthEl) return;
+      var night = Math.round(price * orders * 0.75);
+      nightEl.textContent = money(night);
+      monthEl.textContent = money(night * 20);
+    }
+
+    priceButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        price = Number(button.getAttribute('data-price-option'));
+        priceButtons.forEach(function (item) {
+          item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
+        });
+        render();
+      });
+    });
+
+    orderButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        orders = Number(button.getAttribute('data-orders-option'));
+        orderButtons.forEach(function (item) {
+          item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
+        });
+        render();
+      });
+    });
+
+    render();
+  })();
+</script>

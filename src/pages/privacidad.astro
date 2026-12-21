@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { contactWhatsappUrl, displayPhone, siteUrl } from '../config/site';
+import { waClickHandler } from '../lib/tracking';
+
+const title = 'Política de Privacidad | Rockola para bares y locales';
+const description =
+  'Conocé cómo Rockola protege los datos de tu bar, la extensión de Chrome y Edge y los pedidos de clientes con Mercado Pago. Sin venta de datos.';
+const canonicalUrl = `${siteUrl}/privacidad/`;
+
+const breadcrumbs = [
+  { name: 'Inicio', url: `${siteUrl}/` },
+  { name: 'Privacidad', url: canonicalUrl },
+];
+
+const waHref = contactWhatsappUrl;
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  breadcrumbs={breadcrumbs}
+  trackingPage="privacidad"
+>
+  <article class="rk-shell rk-prose-wrap">
+    <nav class="rk-breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Privacidad</span>
+    </nav>
+
+    <h1 class="rk-h1">Política de Privacidad</h1>
+    <p class="rk-lead" style="margin-top: var(--space-md);">
+      Última actualización: diciembre de 2026. Operado por Rockola, La Plata y Ciudad Autónoma de
+      Buenos Aires, Argentina.
+    </p>
+
+    <div class="rk-prose">
+      <section>
+        <h2>Qué hace Rockola</h2>
+        <p>
+          Rockola permite que los clientes de un bar pidan canciones desde el QR de su mesa, paguen
+          con Mercado Pago y las escuchen en el sonido del local, conviviendo con la música habitual
+          del personal. El sistema funciona con tres piezas: una extensión de navegador en la compu
+          del bar, el servidor de Rockola y la página móvil que abren los clientes.
+        </p>
+      </section>
+
+      <section>
+        <h2>Datos que trata la extensión del navegador</h2>
+        <p>
+          La extensión no pide contraseñas de YouTube, YouTube Music ni Spotify, ni lee o exporta
+          cookies ni credenciales del bar. Opera sobre las páginas oficiales ya abiertas y transmite
+          al servidor únicamente por conexión cifrada (WSS):
+        </p>
+        <ul>
+          <li>Código del bar, identificador de instancia y token de vinculación local.</li>
+          <li>Estado operativo del reproductor: conexión activa, volumen, silencio y estado de pausa.</li>
+          <li>Eventos de reproducción de los temas pagos (inicio, fin, errores o cambio de respaldo).</li>
+          <li>
+            Cantidad numérica de pestañas audibles del personal pausadas durante un pedido, nunca sus
+            URLs ni títulos.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Datos que trata el servidor y pagos</h2>
+        <p>
+          En el servidor se registran la configuración operativa de cada bar, los pedidos de
+          canciones (título, artista, mesa, monto y estado), los créditos emitidos ante fallos o
+          vetos del local y las referencias de pago de Mercado Pago.
+        </p>
+        <p>
+          Los cobros se procesan exclusivamente en Mercado Pago. Rockola no almacena datos de
+          tarjetas ni credenciales bancarias de los clientes. Cuando un bar vincula su cuenta por
+          OAuth, sus tokens de acceso se resguardan cifrados en reposo.
+        </p>
+      </section>
+
+      <section>
+        <h2>Cookies y uso de analítica</h2>
+        <p>
+          La página del cliente utiliza únicamente almacenamiento técnico de sesión para identificar
+          pedidos y créditos activos, sin fines publicitarios. No vendemos ni cedemos datos
+          personales a terceros con fines comerciales. En esta web informativa se puede cargar
+          Google Analytics 4 únicamente para medir visitas agregadas y clics a WhatsApp.
+        </p>
+      </section>
+
+      <section>
+        <h2>Contacto y derechos</h2>
+        <p>
+          Podés solicitar información, actualización o eliminación de datos vinculados a tu bar
+          escribiéndonos por WhatsApp al{' '}
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick={waClickHandler('privacidad', 'contact-link')}
+            style="color: var(--color-ink);"
+          >
+            {displayPhone}
+          </a>
+          .
+        </p>
+      </section>
+    </div>
+  </article>
+</Layout>

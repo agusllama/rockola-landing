@@ -1,0 +1,14 @@
+{
+  "name": "rockola-landing",
+  "compatibility_date": "2026-12-19",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+  // Descomentar al definir dominio definitivo:
+  // "routes": [{ "pattern": "tu-dominio.com.ar", "custom_domain": true }]
+}

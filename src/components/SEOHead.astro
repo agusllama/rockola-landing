@@ -1,0 +1,307 @@
+---
+/**
+ * src/components/SEOHead.astro
+ * Meta tags, canonical URL, Open Graph, Twitter Card, preloads locales,
+ * carga condicional de gtag.js async y bloque JSON-LD @graph unificado.
+ */
+import {
+  businessName,
+  coverageAreas,
+  gtagId,
+  isIndexableEnv,
+  sameAsUrls,
+  siteUrl,
+  whatsappNumber,
+} from '../config/site';
+import { HOME_FAQS } from '../data/faqs';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface ArticleData {
+  headline: string;
+  datePublished: string;
+  dateModified?: string;
+  authorName?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  ogImage?: string;
+  isHomepage?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  article?: ArticleData;
+  noindex?: boolean;
+  /** Solo true en paginas que muestran la FAQ visible de src/data/faqs.ts */
+  faq?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalUrl,
+  ogImage = '/images/og-default.webp',
+  isHomepage = false,
+  breadcrumbs,
+  article,
+  noindex = false,
+  faq = false,
+} = Astro.props;
+
+const shouldNoindex = noindex || !isIndexableEnv;
+
+// Sin ID real no se carga gtag: evita un request invalido en produccion.
+const gaMeasurementId = gtagId && !gtagId.includes('XXXX') ? gtagId : '';
+
+// og:image siempre URL absoluta (1200x630 para preview de WhatsApp y redes)
+const ogImageAbsolute = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+
+const breadcrumbItems: BreadcrumbItem[] = breadcrumbs ?? [
+  { name: 'Inicio', url: `${siteUrl}/` },
+];
+
+const areaServed = coverageAreas.map((area) => ({
+  '@type': 'AdministrativeArea',
+  name: area.name,
+  sameAs: area.wikidataUrl,
+}));
+
+const organizationNode: Record<string, unknown> = {
+  '@type': 'Organization',
+  '@id': `${siteUrl}/#organization`,
+  name: businessName,
+  url: `${siteUrl}/`,
+  logo: ogImageAbsolute,
+  image: ogImageAbsolute,
+  description:
+    'Música interactiva con código QR y pago por Mercado Pago para bares. Funciona sobre Google Chrome o Microsoft Edge sin hardware extra, conviviendo con la música habitual del local.',
+  telephone: `+${whatsappNumber}`,
+  areaServed,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    telephone: `+${whatsappNumber}`,
+    availableLanguage: 'Spanish',
+    areaServed: ['AR-B', 'AR-C'],
+  },
+};
+
+if (sameAsUrls.length > 0) {
+  organizationNode.sameAs = sameAsUrls;
+}
+
+const graphNodes: Record<string, unknown>[] = [
+  // 1. Organization
+  organizationNode,
+  // 2. WebSite
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    url: `${siteUrl}/`,
+    name: businessName,
+    inLanguage: 'es-AR',
+    publisher: { '@id': `${siteUrl}/#organization` },
+  },
+  // 3. SoftwareApplication
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${siteUrl}/#software`,
+    name: businessName,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Google Chrome, Microsoft Edge (Windows, macOS)',
+    description:
+      'Plataforma de música interactiva con QR para bares: los clientes piden canciones desde su mesa, pagan con Mercado Pago y el bar se queda con el 75% de cada pedido. La extensión pausa la música del personal, reproduce audio de estudio y la reanuda sola.',
+    provider: { '@id': `${siteUrl}/#organization` },
+    areaServed,
+  },
+];
+
+// 4. HowTo (solo en homepage donde se muestran los 3 pasos visibles)
+if (isHomepage) {
+  graphNodes.push({
+    '@type': 'HowTo',
+    '@id': `${siteUrl}/#howto`,
+    name: 'Cómo instalar Rockola en tu bar',
+    description:
+      'Instalación presencial sin cargo en La Plata y CABA: llevamos los QR impresos y dejamos Rockola andando en 2 minutos.',
+    step: [
+      {
+        '@type': 'HowToStep',
+        position: 1,
+        name: 'Coordinamos la visita por WhatsApp',
+        text: 'Elegimos un horario tranquilo antes de la apertura de tu bar.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 2,
+        name: 'Pegamos los QR y activamos tu compu',
+        text: 'Llevamos los QR impresos para cada mesa y configuramos Chrome o Edge en 2 minutos.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 3,
+        name: 'Probamos el sonido en vivo',
+        text: 'Hacemos un pedido de prueba real frente a vos y esa misma noche ya empezás a facturar.',
+      },
+    ],
+  });
+}
+
+// 5. FAQPage (solo si la pagina muestra las preguntas visibles)
+if (faq) {
+  graphNodes.push({
+    '@type': 'FAQPage',
+    '@id': `${siteUrl}/#faq`,
+    mainEntity: HOME_FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  });
+}
+
+// 6. BreadcrumbList (solo en paginas internas indexables con >= 2 niveles)
+if (!isHomepage && !noindex && breadcrumbItems.length > 1) {
+  graphNodes.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbItems.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  });
+}
+
+// 7. BlogPosting (solo en articulos del blog)
+if (article) {
+  graphNodes.push({
+    '@type': 'BlogPosting',
+    '@id': `${canonicalUrl}#article`,
+    headline: article.headline,
+    description,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified || article.datePublished,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl,
+    },
+    author: {
+      '@type': 'Person',
+      name: article.authorName || 'Equipo Técnico Rockola',
+    },
+    publisher: {
+      '@id': `${siteUrl}/#organization`,
+    },
+    image: ogImageAbsolute,
+  });
+}
+
+const jsonLdString = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graphNodes,
+});
+---
+
+<!-- Preload fuentes locales criticas (cero requests externos a CDNs de fuentes) -->
+<link
+  rel="preload"
+  as="font"
+  href="/fonts/clash-grotesk-600.woff2"
+  type="font/woff2"
+  crossorigin="anonymous"
+/>
+<link
+  rel="preload"
+  as="font"
+  href="/fonts/albert-sans-latin.woff2"
+  type="font/woff2"
+  crossorigin="anonymous"
+/>
+{isHomepage && (
+  <>
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-bar-mobile.webp"
+      type="image/webp"
+      media="(max-width: 47.99rem)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-bar-desktop.webp"
+      type="image/webp"
+      media="(min-width: 48rem)"
+      fetchpriority="high"
+    />
+  </>
+)}
+
+<!-- Google tag (gtag.js) - unico script de terceros permitido, cargado async solo con ID real -->
+{gaMeasurementId && (
+  <>
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}></script>
+    <script define:vars={{ gaMeasurementId }} is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', gaMeasurementId);
+    </script>
+  </>
+)}
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Open Graph (og:image siempre URL absoluta 1200x630) -->
+<meta property="og:type" content={article ? 'article' : 'website'} />
+{article && (
+  <>
+    <meta property="article:published_time" content={article.datePublished} />
+    <meta property="article:modified_time" content={article.dateModified || article.datePublished} />
+    <meta property="article:author" content={article.authorName || 'Equipo Técnico Rockola'} />
+  </>
+)}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={ogImageAbsolute} />
+<meta property="og:image:type" content="image/webp" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="es_AR" />
+<meta property="og:site_name" content={businessName} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageAbsolute} />
+
+<!-- Robots -->
+<meta
+  name="robots"
+  content={shouldNoindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+/>
+
+<!-- Geo Meta -->
+<meta name="geo.region" content="AR-C" />
+<meta name="geo.placename" content="Buenos Aires" />
+
+<!-- JSON-LD Structured Data @graph unificado -->
+<script type="application/ld+json" set:html={jsonLdString}></script>

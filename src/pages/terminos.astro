@@ -1,0 +1,96 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { contactWhatsappUrl, displayPhone, siteUrl } from '../config/site';
+import { waClickHandler } from '../lib/tracking';
+
+const title = 'Términos y Condiciones de Uso | Rockola para bares';
+const description =
+  'Condiciones de uso del servicio Rockola para bares en La Plata y CABA: operación en navegador, pagos con Mercado Pago, créditos y licencias.';
+const canonicalUrl = `${siteUrl}/terminos/`;
+
+const breadcrumbs = [
+  { name: 'Inicio', url: `${siteUrl}/` },
+  { name: 'Términos', url: canonicalUrl },
+];
+
+const waHref = contactWhatsappUrl;
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  breadcrumbs={breadcrumbs}
+  trackingPage="terminos"
+>
+  <article class="rk-shell rk-prose-wrap">
+    <nav class="rk-breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Términos</span>
+    </nav>
+
+    <h1 class="rk-h1">Términos y Condiciones</h1>
+    <p class="rk-lead" style="margin-top: var(--space-md);">
+      Última actualización: diciembre de 2026. Condiciones generales para bares adheridos en La Plata
+      y Ciudad Autónoma de Buenos Aires.
+    </p>
+
+    <div class="rk-prose">
+      <section>
+        <h2>Alcance del servicio</h2>
+        <p>
+          Rockola brinda una plataforma de pedidos musicales con código QR y una extensión de
+          navegador para Google Chrome y Microsoft Edge que automatiza la reproducción sobre sitios
+          oficiales de música ya utilizados por el establecimiento.
+        </p>
+      </section>
+
+      <section>
+        <h2>Pagos y comisiones</h2>
+        <p>
+          Los pedidos de clientes se abonan mediante Mercado Pago. Cada bar vincula su cuenta para
+          recibir los fondos correspondientes al servicio, descontándose la comisión comercial
+          acordada en forma previa y directa antes de iniciar la operación.
+        </p>
+      </section>
+
+      <section>
+        <h2>Moderación, fallos y créditos</h2>
+        <p>
+          Antes de cobrar cada pedido, el sistema verifica que el reproductor del bar esté en línea.
+          Si una canción no pudiera reproducirse o fuese vetada por el personal del local, se otorga
+          un crédito automático al cliente para elegir otro tema sin volver a pagar.
+        </p>
+      </section>
+
+      <section>
+        <h2>Derechos de ejecución pública</h2>
+        <p>
+          Las licencias obligatorias de ejecución pública musical en locales abiertos al público
+          (SADAIC y AADI-CAPIF), así como la titularidad y vigencia de la cuenta oficial de música
+          del salón, corresponden exclusivamente al establecimiento.
+        </p>
+      </section>
+
+      <section>
+        <h2>Marcas de terceros y contacto</h2>
+        <p>
+          YouTube, YouTube Music, Spotify y Mercado Pago pertenecen a sus respectivos propietarios.
+          Rockola no está afiliado, patrocinado ni respaldado por dichas empresas. Para consultas
+          comerciales o legales, escribinos por WhatsApp al{' '}
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick={waClickHandler('terminos', 'contact-link')}
+            style="color: var(--color-ink);"
+          >
+            {displayPhone}
+          </a>
+          .
+        </p>
+      </section>
+    </div>
+  </article>
+</Layout>

@@ -1,0 +1,138 @@
+---
+import { getActiveReviews, formatReviewComment, isValidReview, type Review } from '../data/reviews';
+
+interface Props {
+  reviews?: Review[];
+}
+
+const props = Astro.props;
+const baseReviews = props.reviews
+  ? props.reviews
+      .filter(isValidReview)
+      .map((r) => ({
+        ...r,
+        comment: r.comment ? formatReviewComment(r.comment) : '',
+      }))
+      .slice(0, 10)
+  : getActiveReviews();
+---
+
+<section class="rk-reviews" aria-label="Opiniones de bares" data-marquee-root>
+  <div class="rk-shell rk-reviews-head">
+    <div class="rk-reviews-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+        <path d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24Z" />
+        <path d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15Z" />
+        <path d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98Z" />
+      </svg>
+      <span class="rk-reviews-score" role="img" aria-label="Calificación 4.9 de 5">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="var(--color-star)" aria-hidden="true">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <span class="rk-reviews-score-num">4.9</span>
+      </span>
+      <span class="rk-reviews-label">Valoraciones de bares en Google</span>
+    </div>
+  </div>
+
+  <div class="rk-marquee-viewport">
+    <div class="rk-marquee-track">
+      <div class="rk-marquee-group">
+        {baseReviews.map((review) => (
+          <article class="rk-review-card" aria-label={`Reseña de ${review.authorName}`}>
+            <div class="rk-review-top">
+              <div class="rk-review-author">
+                <div class={`rk-review-avatar rk-review-avatar--${review.avatarToken ?? 'a'}`} aria-hidden="true">
+                  {review.authorName.trim().charAt(0).toUpperCase()}
+                </div>
+                <div class="rk-review-author-meta">
+                  <p class="rk-review-name">{review.authorName}</p>
+                  {review.venueName && <p class="rk-review-venue">{review.venueName}</p>}
+                </div>
+              </div>
+              {review.date && <p class="rk-review-date">{review.date}</p>}
+            </div>
+
+            <div class="rk-review-stars" role="img" aria-label={`${review.rating} de 5 estrellas`}>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 20 20"
+                  fill={i < review.rating ? 'var(--color-star)' : 'var(--color-paper-3)'}
+                  aria-hidden="true"
+                >
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+
+            {review.comment && review.comment.trim() !== '' && (
+              <p class="rk-review-text">{review.comment}</p>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <div class="rk-marquee-group" aria-hidden="true">
+        {baseReviews.map((review) => (
+          <div class="rk-review-card">
+            <div class="rk-review-top">
+              <div class="rk-review-author">
+                <div class={`rk-review-avatar rk-review-avatar--${review.avatarToken ?? 'a'}`}>
+                  {review.authorName.trim().charAt(0).toUpperCase()}
+                </div>
+                <div class="rk-review-author-meta">
+                  <p class="rk-review-name">{review.authorName}</p>
+                  {review.venueName && <p class="rk-review-venue">{review.venueName}</p>}
+                </div>
+              </div>
+              {review.date && <p class="rk-review-date">{review.date}</p>}
+            </div>
+
+            <div class="rk-review-stars">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 20 20"
+                  fill={i < review.rating ? 'var(--color-star)' : 'var(--color-paper-3)'}
+                >
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
+              ))}
+            </div>
+
+            {review.comment && review.comment.trim() !== '' && (
+              <p class="rk-review-text">{review.comment}</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var viewports = document.querySelectorAll('[data-marquee-root] .rk-marquee-viewport');
+    viewports.forEach(function (viewport) {
+      if (viewport.getAttribute('data-bound') === 'true') return;
+      viewport.setAttribute('data-bound', 'true');
+
+      function pause() {
+        viewport.setAttribute('data-touch-paused', 'true');
+      }
+
+      function resume() {
+        viewport.removeAttribute('data-touch-paused');
+      }
+
+      viewport.addEventListener('pointerdown', pause);
+      viewport.addEventListener('pointerup', resume);
+      viewport.addEventListener('pointercancel', resume);
+      viewport.addEventListener('pointerleave', resume);
+    });
+  })();
+</script>

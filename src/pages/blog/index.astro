@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { contactWhatsappUrl, siteUrl } from '../../config/site';
+import { waClickHandler } from '../../lib/tracking';
+
+const posts = await getCollection('blog');
+posts.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const canonicalUrl = `${siteUrl}/blog/`;
+const title = 'Guías de Música e Ingresos para Bares | Blog Rockola';
+const description =
+  'Guías prácticas para dueños de bares en Argentina: rocola digital con QR sin hardware, convivencia con Spotify y YouTube, Mercado Pago y SADAIC.';
+
+const blogWaHref = contactWhatsappUrl;
+
+const breadcrumbs = [
+  { name: 'Inicio', url: `${siteUrl}/` },
+  { name: 'Blog', url: canonicalUrl },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  breadcrumbs={breadcrumbs}
+  trackingPage="blog-index"
+>
+  <section class="rk-shell rk-blog-header" aria-labelledby="blog-title">
+    <nav class="rk-breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Blog</span>
+    </nav>
+
+    <h1 id="blog-title" class="rk-h1">Guías para bares</h1>
+    <p class="rk-lead">
+      Notas prácticas sobre rocola digital con QR, Spotify, YouTube y Mercado Pago.
+    </p>
+  </section>
+
+  <section class="rk-band rk-band--elevated" aria-labelledby="articulos-title">
+    <div class="rk-shell">
+      <div class="rk-section-head">
+        <h2 id="articulos-title" class="rk-h2">Artículos recientes</h2>
+        <p class="rk-body">
+          Respuestas directas pensadas para dueños y encargados de bares que buscan sumar música
+          participativa sin complicar la operación diaria.
+        </p>
+      </div>
+
+      <div class="rk-blog-grid">
+        {posts.map((post) => {
+          const postSlug = post.data.slug || post.id;
+          return (
+            <article class="rk-blog-card">
+              <div class="rk-blog-card-body">
+                <h3 class="rk-h3">
+                  <a class="rk-blog-card-title" href={`/blog/${postSlug}/`}>
+                    {post.data.title}
+                  </a>
+                </h3>
+                <p class="rk-body">{post.data.description}</p>
+              </div>
+              <div class="rk-blog-card-foot">
+                <p class="rk-meta">
+                  {post.data.category}, <time datetime={post.data.date}>{post.data.date}</time>
+                </p>
+                <a
+                  class="rk-blog-read"
+                  href={`/blog/${postSlug}/`}
+                  aria-label={`Leer guía: ${post.data.title}`}
+                >
+                  Leer guía
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="rk-band rk-sticky-clearance" aria-labelledby="blog-cta-title">
+    <div class="rk-shell">
+      <div class="rk-closing-well">
+        <h2 id="blog-cta-title" class="rk-h2">Instalalo en tu bar en dos minutos.</h2>
+        <div class="rk-closing-action">
+          <p class="rk-lead">
+            Coordinamos la visita presencial en La Plata o CABA y dejamos los QR andando.
+          </p>
+          <a
+            class="rk-btn-primary"
+            href={blogWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick={waClickHandler('blog-index', 'banner-cta')}
+          >
+            Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

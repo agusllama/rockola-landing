@@ -1,0 +1,23 @@
+{
+  "version": "0.2",
+  "language": "es,es-ES,en",
+  "import": [
+    "@cspell/dict-es-es/cspell-ext.json"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "rockola-custom",
+      "path": "./cspell-custom.txt"
+    }
+  ],
+  "dictionaries": [
+    "rockola-custom",
+    "es-es"
+  ],
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    ".agents",
+    "test-results"
+  ]
+}

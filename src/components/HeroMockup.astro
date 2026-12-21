@@ -1,0 +1,131 @@
+---
+const tracks = [
+  {
+    title: 'De Música Ligera',
+    artist: 'Soda Stereo',
+    duration: '4:51',
+    cover: '/images/covers/de-musica-ligera.webp',
+  },
+  {
+    title: 'La Morocha',
+    artist: 'Luck Ra, BM',
+    duration: '2:17',
+    cover: '/images/covers/la-morocha.webp',
+  },
+  {
+    title: 'Quevedo: Bzrp Music Sessions, Vol. 52',
+    artist: 'Bizarrap, Quevedo',
+    duration: '3:18',
+    cover: '/images/covers/quevedo.webp',
+  },
+  {
+    title: 'Ji Ji Ji',
+    artist: 'Patricio Rey y Sus Redonditos de Ricota',
+    duration: '5:34',
+    cover: '/images/covers/ji-ji-ji.webp',
+  },
+  {
+    title: 'Persiana Americana',
+    artist: 'Soda Stereo',
+    duration: '4:52',
+    cover: '/images/covers/persiana-americana.webp',
+  },
+  {
+    title: 'Un Finde | CROSSOVER #2',
+    artist: 'Big One, FMK, Ke Personajes',
+    duration: '2:48',
+    cover: '/images/covers/un-finde.webp',
+  },
+  {
+    title: 'En La Intimidad | CROSSOVER #1',
+    artist: 'Big One, Emilia, Callejero Fino',
+    duration: '2:46',
+    cover: '/images/covers/en-la-intimidad.webp',
+  },
+  {
+    title: 'Loco (Tu Forma de Ser)',
+    artist: 'Los Auténticos Decadentes',
+    duration: '4:10',
+    cover: '/images/covers/loco-tu-forma-de-ser.webp',
+  },
+  {
+    title: 'El Final Es En Donde Partí',
+    artist: 'La Renga',
+    duration: '4:36',
+    cover: '/images/covers/el-final-es-en-donde-parti.webp',
+  },
+  {
+    title: 'Don',
+    artist: 'Miranda!',
+    duration: '3:03',
+    cover: '/images/covers/don.webp',
+  },
+];
+---
+
+<figure class="rk-hero-media rk-app-stage" data-slot="hero" data-kind="product">
+  <div class="rk-app-stage-screen">
+    <div class="rk-app-top">
+      <span class="rk-app-brand">
+        Rockola
+        <span class="rk-app-brand-dot" aria-hidden="true"></span>
+      </span>
+      <span class="rk-app-venue">
+        Bar El Refugio
+        <span class="rk-app-table">Mesa 1</span>
+      </span>
+    </div>
+
+    <p class="rk-app-title">Elegí qué suena.</p>
+
+    <div class="rk-app-search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"></circle>
+        <path d="M16 16L20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </svg>
+      <span>Canción, artista o parte de la letra…</span>
+    </div>
+
+    <div class="rk-app-status">
+      <span class="rk-app-status-left">
+        <span class="rk-app-dot" aria-hidden="true"></span>
+        <span>Cola libre ·</span>
+      </span>
+      <span class="rk-app-price-old">$1.500</span>
+      <span class="rk-app-price-new">$1.000</span>
+      <span class="rk-app-promo">Promo</span>
+    </div>
+
+    <div class="rk-app-list-head">
+      <span>Las 10 más pedidas</span>
+      <span>En este bar</span>
+    </div>
+
+    <ol class="rk-app-list" aria-label="Las 10 más pedidas en Bar El Refugio">
+      {tracks.map((track, index) => (
+        <li class="rk-app-track">
+          <span class="rk-app-rank" aria-hidden="true">{index + 1}</span>
+          <img
+            class="rk-app-cover"
+            src={track.cover}
+            width="36"
+            height="36"
+            loading="eager"
+            decoding="async"
+            alt=""
+          />
+          <span class="rk-app-track-meta">
+            <span class="rk-app-track-title">{track.title}</span>
+            <span class="rk-app-track-artist">{track.artist}</span>
+          </span>
+          <span class="rk-app-duration">{track.duration}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <figcaption class="sr-only">
+    Pantalla de Rockola en Bar El Refugio, Mesa 1: cola libre con precio promocional de $1.500
+    tachado a $1.000, y el listado de las 10 más pedidas con Loco (Tu Forma de Ser) de Los
+    Auténticos Decadentes en el puesto 8.
+  </figcaption>
+</figure>
