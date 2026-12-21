@@ -9,31 +9,31 @@ import { contactWhatsappUrl, displayPhone, siteUrl, whatsappNumber } from '../co
 import { HOME_FAQS } from '../data/faqs';
 import { waClickHandler } from '../lib/tracking';
 
-const title = 'Rockola | Rocola digital con QR para bares en Argentina';
+const title = 'Rockola | Facturá con la música de tu bar ($0 instalación)';
 const description =
-  'Tu compu ya es la rocola. Tus clientes piden canciones desde el QR de su mesa, pagan con Mercado Pago y tu música vuelve sola. La Plata y CABA.';
+  'Tus clientes eligen el próximo tema desde el QR de su mesa y te pagan por Mercado Pago. Sin abono fijo ni equipos extra. Instalación sin cargo en La Plata y CABA.';
 const canonicalUrl = `${siteUrl}/`;
 
 const controlCards = [
   {
     title: 'Cero trabajo para la barra',
-    text: 'El cliente busca el tema, paga con Mercado Pago y el sistema lo reproduce solo. Sin manejar efectivo, sin dar vuelto y sin frenar al bartender.',
+    text: 'El cliente busca el tema, paga con Mercado Pago y el sistema lo reproduce solo. Sin manejar efectivo, sin dar vuelto, sin frenar al bartender y sin clientes interrumpiendo en la barra para pedir temas.',
   },
   {
     title: 'Cuidás la onda de tu bar',
-    text: 'Definís tope de cola y bloqueás géneros, artistas o canciones de antemano. Si igual entra un tema que no va con el clima, lo frenás en 1 clic y al cliente le queda el saldo para elegir otro.',
+    text: 'Definís tope de cola y bloqueás géneros, artistas o canciones de antemano. Si igual entra un tema que no va con el clima, lo frenás en 1 clic y al cliente le queda el saldo para elegir otro, sin discusiones ni devoluciones.',
   },
   {
     title: 'Audio limpio de estudio',
-    text: 'Reproduce versiones oficiales con volumen nivelado. Evitás intros eternas de videoclips, cortes bruscos o bajones de sonido.',
+    text: 'Reproduce versiones oficiales con volumen parejo en todo el salón. Evitás intros eternas de videoclips y anuncios molestos.',
   },
   {
     title: 'Tu música sigue siendo tuya',
-    text: 'Desde la barra cambiás de playlist, radio o artista cuando quieras en Spotify Web, YouTube o YouTube Music. Rockola solo interviene cuando hay un pedido pago.',
+    text: 'Desde la barra cambiás de playlist, radio o artista cuando quieras en Spotify, YouTube o YouTube Music. Rockola solo interviene cuando hay un pedido pago.',
   },
   {
     title: 'Sin comprar un solo cable',
-    text: 'Funciona como una extensión liviana en Chrome o Edge sobre la computadora y el equipo de sonido que tu bar ya usa hoy.',
+    text: 'Se activa en 2 minutos sobre el navegador de la compu que ya tenés en la barra, usando tu mismo equipo de sonido.',
   },
 ];
 
@@ -44,7 +44,7 @@ const nightScenarios = [
   },
   {
     label: 'Si una mesa pide un tema',
-    text: 'Tu música se pausa sola, suena el pedido pago y apenas termina se reanuda tu playlist donde había quedado.',
+    text: 'Tu música se pausa sola, suena la canción que eligieron y apenas termina se reanuda tu playlist donde había quedado.',
   },
   {
     label: 'Si piden 10 temas seguidos',
@@ -55,28 +55,18 @@ const nightScenarios = [
 const comparisonRows = [
   {
     title: 'Ingresos por música',
-    today: '$0. Pagás cuentas y pasás música gratis toda la noche.',
-    rockola: 'Te quedás con el 75% de cada pedido directo en tu Mercado Pago.',
+    today: '$0 de retorno. Pagás Spotify e internet y tu música no genera un peso.',
+    rockola: 'Te quedás con el 75% de cada tema directo en tu Mercado Pago.',
   },
   {
-    title: 'Costos fijos y equipos',
-    today: 'Tu PC actual (o alquilar máquinas físicas caras).',
-    rockola: '$0 de instalación y $0 de abono. Usás tu misma PC con Chrome o Edge.',
+    title: 'Inversión y equipos',
+    today: 'Alquilar máquinas físicas caras o dejar todo como está.',
+    rockola: '$0 de instalación y $0 de abono. Usás tu misma PC y parlantes.',
   },
   {
-    title: 'Atención en barra',
-    today: 'Clientes pidiendo temas en la barra o interrumpiendo al personal.',
-    rockola: 'Autogestión 100% desde el QR de cada mesa.',
-  },
-  {
-    title: 'Música habitual y calidad',
-    today: 'Cortes manuales o intros largas de videoclips.',
-    rockola: 'Pausa y reanuda sola tu playlist. Audio de estudio nivelado.',
-  },
-  {
-    title: 'Control del ambiente',
-    today: 'O nadie elige, o perdés control de lo que suena.',
-    rockola: 'Bloqueo de artistas, tope de cola y freno en 1 clic con saldo al cliente.',
+    title: 'Dinámica del salón',
+    today: 'Clientes interrumpiendo en la barra o cortes manuales.',
+    rockola: 'Autogestión 100% por QR. Pausa tu playlist, suena con audio de estudio y vuelve sola.',
   },
 ];
 
@@ -109,8 +99,8 @@ const conditions = [
     detail: '75% para tu bar · 25% comisión Rockola (división automática en Mercado Pago).',
   },
   {
-    term: 'Qué necesitás',
-    detail: 'Tu compu actual (Chrome o Edge) y tu cuenta de Mercado Pago. Sin permanencia.',
+    term: 'Qué necesitás y garantía',
+    detail: 'Tu compu actual (Chrome o Edge) y tu cuenta de Mercado Pago. Sin contratos ni permanencia: probás un fin de semana y, si no te convence, lo desactivás en 10 segundos sin deber un peso.',
   },
 ];
 ---
@@ -154,9 +144,10 @@ const conditions = [
 
       <div class="rk-hero-stage">
         <div class="rk-hero-copy">
-          <h1 id="hero-title" class="rk-h1">Facturá con la música de tu bar.</h1>
+          <h1 id="hero-title" class="rk-h1">Facturá con la música que hoy pasás gratis.</h1>
           <p class="rk-lead">
-            Tus clientes escanean el QR de la mesa, eligen el próximo tema y pagan por Mercado Pago.
+            Tus clientes escanean un QR en la mesa, eligen el próximo tema y te pagan directo por
+            Mercado Pago — sin bajar apps, sin sumar trabajo en la barra y sin cortar tu playlist.
           </p>
           <a
             class="rk-btn-primary rk-hero-cta"
@@ -167,7 +158,7 @@ const conditions = [
             data-sticky-hide
           >
             <WhatsAppIcon size={20} class="rk-wa-icon" />
-            <span>Coordinar visita por WhatsApp</span>
+            <span>Probarlo sin cargo en mi bar</span>
           </a>
 
           <dl class="rk-hero-ledger">
@@ -276,8 +267,8 @@ const conditions = [
       <div class="rk-section-head">
         <h2 id="instalacion-title" class="rk-h2">Vamos a tu bar y lo dejamos andando en 2 minutos.</h2>
         <p class="rk-lead">
-          Instalación presencial sin cargo en La Plata y CABA. No tenés que configurar nada por tu
-          cuenta.
+          Instalación presencial sin cargo en La Plata y CABA (cupos semanales limitados según
+          agenda presencial). No tenés que configurar nada por tu cuenta.
         </p>
       </div>
 
@@ -348,8 +339,8 @@ const conditions = [
           Este fin de semana tu música ya puede empezar a facturar.
         </h2>
         <p class="rk-lead">
-          Sin costo de instalación ni abono fijo. Escribinos por WhatsApp, te sacamos cualquier duda
-          en 2 minutos y coordinamos la visita a tu salón en La Plata o CABA.
+          Sin costo de instalación ni abono fijo. Escribinos por WhatsApp, lo activamos en 2 minutos
+          antes de que abras y este mismo finde probás cuánto genera en tu salón.
         </p>
         <div class="rk-closing-action">
           <a
@@ -360,7 +351,7 @@ const conditions = [
             onclick={waClickHandler('home', 'closing')}
           >
             <WhatsAppIcon size={20} class="rk-wa-icon" />
-            <span>Coordinar visita por WhatsApp</span>
+            <span>Probarlo sin cargo en mi bar</span>
           </a>
           <p class="rk-closing-phone">
             <a class="rk-phone-link" href={`tel:+${whatsappNumber}`}>{displayPhone}</a>{' '}

@@ -2,3 +2,6 @@
 # Agregar reglas aqui al renombrar o consolidar slugs publicados.
 # Ejemplo:
 # /ruta-vieja /ruta-nueva/ 301
+
+# Guía legal retirada: redirigir al índice de guías para no exponer la duda antes de WhatsApp
+/blog/sadaic-aadi-capif-bares-musica-argentina/ /blog/ 301

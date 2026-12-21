@@ -48,7 +48,7 @@ Si dos reglas chocan, gana la de arriba:
 - **JSON-LD:** `[slug].astro` pasa `article={headline, datePublished, dateModified, authorName}` a `Layout.astro` → `SEOHead.astro` emite `og:type="article"` y `BlogPosting` automáticamente.
 - **Slug estable:** una vez publicado, no cambiar el slug sin agregar regla `301` en `public/_redirects`, actualizar links internos y avisar.
 - **Blog en la home:** eliminado. La home no muestra artículos ni `getCollection('blog')`; el acceso queda en el footer (`Guías para bares` → `/blog/`).
-- **Sincronización:** `src/pages/llms.txt.ts` lee `getCollection('blog')` automáticamente en build y las 8 FAQs desde `src/data/faqs.ts`.
+- **Sincronización:** `src/pages/llms.txt.ts` lee `getCollection('blog')` automáticamente en build y las 9 FAQs desde `src/data/faqs.ts`.
 
 ## Contenido y datos
 
@@ -89,16 +89,16 @@ Si dos reglas chocan, gana la de arriba:
 
 ## Conversión
 
-- Todos los CTAs de WhatsApp (header, hero, cierre, sticky bar, footer, blog, legales, 404) usan la URL unificada `contactWhatsappUrl` de `src/config/site.ts` (`https://wa.me/5492216248498?text=Hola!%20Vi%20la%20web%20de%20Rockola%20y%20quiero%20consultar%20para%20instalarlo%20en%20mi%20bar.`) con `target="_blank" rel="noopener noreferrer"` y tracking `whatsapp_click` (`waClickHandler(ubicacion, cta)`).
+- Todos los CTAs de WhatsApp (header, hero, cierre, sticky bar, footer, blog, legales, 404) usan la URL unificada `contactWhatsappUrl` de `src/config/site.ts` (`https://wa.me/5492216248498?text=Hola!%20Vi%20Rockola%20y%20quiero%20probarlo%20sin%20cargo%20en%20mi%20bar.`) con `target="_blank" rel="noopener noreferrer"` y tracking `whatsapp_click` (`waClickHandler(ubicacion, cta)`).
 - CTAs redundantes prohibidos: `Cómo funciona` en el hero, `Consultar por WhatsApp` en comparativa, `Hacer otra consulta` en FAQs y cualquier botón intermedio.
 - Barra flotante mobile (`#mobile-sticky-bar`, `<aside>`) gobernada por `IntersectionObserver` sobre `[data-sticky-hide]` (CTA del hero y botón del cierre): visible solo en scroll intermedio, oculta cuando cualquiera de los dos es visible, con animación `opacity` + `translateY`. No puede tapar contenido en reposo.
 
 ## Negocio (no reabrir sin pedir)
 
 - La marca es **Rockola** en texto visible (con k); `rocola` solo en `<title>`/meta description SEO.
-- La landing **sí muestra** el reparto **75% para el bar / 25% comisión Rockola**, sin costo de instalación ni abono fijo, con calculadora de ingresos (`$1.000`/`$1.500`/`$2.000` por canción × 10/20/35 pedidos por noche × 75% × 20 noches). Copy y FAQs exactos definidos por el cliente (8 preguntas).
+- La landing **sí muestra** el reparto **75% para el bar / 25% comisión Rockola**, sin costo de instalación ni abono fijo, con calculadora de ingresos (`$1.000`/`$1.500`/`$2.000` por canción × 10/20/35 pedidos por noche × 75% × 20 noches). Copy y FAQs exactos definidos por el cliente (9 preguntas).
 - **No** crear páginas por localidades o provincias por ahora (cobertura: **La Plata** `Q44059` y **CABA** `Q1486`).
-- Dejar explícito que **SADAIC y AADI-CAPIF** y la cuenta oficial de música del salón corresponden al establecimiento.
+- **No** mencionar SADAIC ni AADI-CAPIF en la landing, el blog ni `llms.txt`; la guía legal retirada redirige a `/blog/`.
 - `sameAsUrls` queda vacío hasta crear Instagram; `SEOHead.astro` omite `sameAs` si está vacío.
 
 ## Workflow

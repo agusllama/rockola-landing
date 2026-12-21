@@ -17,9 +17,14 @@ export const HOME_FAQS: FaqItem[] = [
       'No tiene costo de instalación ni abono mensual fijo. Te llevás los QR impresos y la puesta en marcha sin cargo. Funcionamos a comisión sobre lo que facturás: de cada canción vendida, el 75% es para tu bar y el 25% es para Rockola, dividido en automático por Mercado Pago. Si nadie pide temas, pagás $0.',
   },
   {
-    question: '¿Cómo recibo la plata y tengo que transferirles algo a fin de mes?',
+    question: '¿Cómo cobro la plata? ¿Tengo que liquidarles a fin de mes?',
     answer:
       'No tenés que liquidar ni transferir nada. Cuando el cliente paga desde la mesa, Mercado Pago divide el cobro en el momento: tu 75% entra directo en la cuenta de Mercado Pago del bar y nuestro 25% va a la nuestra. Cero papeles y cero cuentas pendientes.',
+  },
+  {
+    question: '¿Y si lo pruebo un fin de semana y no me convence?',
+    answer:
+      'Nada. No hay contrato, permanencia ni costos ocultos. Si después de probarlo sentís que no va con tu salón, sacás la extensión en 10 segundos, retirás los QR y no pagás un peso.',
   },
   {
     question: '¿Puedo elegir cuánto sale cada canción o hacer promos?',
@@ -47,8 +52,8 @@ export const HOME_FAQS: FaqItem[] = [
       'Si se cae la conexión, los nuevos pedidos se pausan automáticamente para que nadie pague por un tema que no puede sonar. Apenas vuelve internet, todo retoma normal.',
   },
   {
-    question: '¿Qué pasa con SADAIC y AADI-CAPIF?',
+    question: '¿Cómo saben los clientes que pueden pedir música?',
     answer:
-      'Cada bar mantiene sus habilitaciones y aranceles habituales por difusión musical en el salón, igual que cuando pasás música con Spotify o YouTube. Si querés ver el detalle actualizado para Argentina, te lo pasamos por WhatsApp o en nuestra guía al pie.',
+      'Te llevamos los QR impresos y diseñados para las mesas y la barra con el llamado claro (“Escaneá y elegí el próximo tema”). En cuanto una mesa pide el primer tema, el resto del salón se engancha solo.',
   },
 ];

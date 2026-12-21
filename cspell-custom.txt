@@ -1,9 +1,6 @@
 Rockola
 rocola
 rocolas
-SADAIC
-AADI
-CAPIF
 CABA
 MercadoPago
 YouTube
@@ -225,6 +222,12 @@ empezás
 llevás
 facturás
 facturá
+liquidarles
+probás
+desactivás
+sacás
+retirás
+finde
 Autogestión
 autogestión
 Promo

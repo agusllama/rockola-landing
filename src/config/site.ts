@@ -54,7 +54,7 @@ export function whatsappUrl(message: string): string {
 
 /** Mensaje unico de conversion para todos los enlaces de WhatsApp del sitio. */
 export const contactMessage =
-  'Hola! Vi la web de Rockola y quiero consultar para instalarlo en mi bar.';
+  'Hola! Vi Rockola y quiero probarlo sin cargo en mi bar.';
 
 /** Enlace de WhatsApp con el mensaje precargado oficial. */
 export const contactWhatsappUrl = whatsappUrl(contactMessage);

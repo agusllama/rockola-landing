@@ -10,13 +10,12 @@ const PAGES = [
   { name: 'blog-index', path: '/blog/' },
   { name: 'blog-sin-hardware', path: '/blog/rocola-digital-para-bares-sin-hardware/' },
   { name: 'blog-spotify-youtube', path: '/blog/musica-en-bares-spotify-youtube-sin-cortes/' },
-  { name: 'blog-sadaic', path: '/blog/sadaic-aadi-capif-bares-musica-argentina/' },
   { name: 'privacidad', path: '/privacidad/' },
   { name: 'terminos', path: '/terminos/' },
 ];
 
 const CONTACT_WA_URL =
-  'https://wa.me/5492216248498?text=Hola!%20Vi%20la%20web%20de%20Rockola%20y%20quiero%20consultar%20para%20instalarlo%20en%20mi%20bar.';
+  'https://wa.me/5492216248498?text=Hola!%20Vi%20Rockola%20y%20quiero%20probarlo%20sin%20cargo%20en%20mi%20bar.';
 
 test.describe('Rockola Landing — SEO, CWV, Blog, Reseñas y Conversión', () => {
   for (const pageInfo of PAGES) {
@@ -154,6 +153,26 @@ test.describe('Rockola Landing — SEO, CWV, Blog, Reseñas y Conversión', () =
   test('Home: WhatsApp unificado en todos los enlaces, sin CTAs redundantes', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
 
+    await expect(page).toHaveTitle('Rockola | Facturá con la música de tu bar ($0 instalación)');
+    const expectedDescription =
+      'Tus clientes eligen el próximo tema desde el QR de su mesa y te pagan por Mercado Pago. Sin abono fijo ni equipos extra. Instalación sin cargo en La Plata y CABA.';
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', expectedDescription);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      'content',
+      'Rockola | Facturá con la música de tu bar ($0 instalación)'
+    );
+    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
+      'content',
+      expectedDescription
+    );
+
+    await expect(page.locator('.rk-hero-cta')).toContainText('Probarlo sin cargo en mi bar');
+    await expect(page.locator('#mobile-sticky-bar a')).toContainText('Probarlo sin cargo en mi bar');
+    await expect(page.locator('#contacto .rk-closing-action .rk-btn-primary')).toContainText(
+      'Probarlo sin cargo en mi bar'
+    );
+    await expect(page.locator('body')).not.toContainText(/SADAIC|AADI-CAPIF/);
+
     const links = page.locator('a[href^="https://wa.me/"]');
     const count = await links.count();
     expect(count).toBeGreaterThanOrEqual(4);
@@ -189,6 +208,10 @@ test.describe('Rockola Landing — SEO, CWV, Blog, Reseñas y Conversión', () =
     // Defaults: $1.500 x 20 temas x 75% = $22.500 / x20 = $450.000
     await expect(night).toHaveText('$22.500');
     await expect(month).toHaveText('$450.000');
+    await expect(page.locator('.rk-calc-result-label').first()).toHaveText('Para tu bar por noche:');
+    await expect(page.locator('.rk-calc-note')).toContainText(
+      'Ingreso extra sin stock, sin merma y sin vender una pinta más. Ya descontada nuestra comisión por uso (25%). Sin abono mensual ni costos fijos.'
+    );
     await expect(page.locator('[data-price-option="1500"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-orders-option="20"]')).toHaveAttribute('aria-pressed', 'true');
 
@@ -215,10 +238,10 @@ test.describe('Rockola Landing — SEO, CWV, Blog, Reseñas y Conversión', () =
     await page.goto('/', { waitUntil: 'networkidle' });
 
     const rows = page.locator('#comparativa .rk-compare-row');
-    await expect(rows).toHaveCount(5);
+    await expect(rows).toHaveCount(3);
 
     // Cada fila tiene criterio full-width + 2 celdas fijas lado a lado
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       const row = rows.nth(i);
       await expect(row.locator('.rk-compare-cell')).toHaveCount(2);
       await expect(row.locator('.rk-compare-cell').nth(0).locator('dt')).toHaveText('Hoy en tu bar');
@@ -283,12 +306,12 @@ test.describe('Rockola Landing — SEO, CWV, Blog, Reseñas y Conversión', () =
     expect(params.cta).toBe('hero');
   });
 
-  test('Home: 8 FAQs nativas, area tactil >= 44px y paridad con FAQPage JSON-LD', async ({ page }) => {
+  test('Home: 9 FAQs nativas, area tactil >= 44px y paridad con FAQPage JSON-LD', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const items = page.locator('#preguntas details');
-    await expect(items).toHaveCount(8);
+    await expect(items).toHaveCount(9);
 
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 9; i++) {
       const box = await items.nth(i).locator('summary').boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(44);
     }
@@ -296,6 +319,9 @@ test.describe('Rockola Landing — SEO, CWV, Blog, Reseñas y Conversión', () =
     const visibleQuestions = await page
       .locator('#preguntas summary span:first-child')
       .allTextContents();
+    expect(visibleQuestions[1]).toBe('¿Cómo cobro la plata? ¿Tengo que liquidarles a fin de mes?');
+    expect(visibleQuestions[2]).toBe('¿Y si lo pruebo un fin de semana y no me convence?');
+    expect(visibleQuestions[8]).toBe('¿Cómo saben los clientes que pueden pedir música?');
     const ld = await page.evaluate(() => {
       const script = document.querySelector('script[type="application/ld+json"]');
       return script ? JSON.parse(script.textContent || '{}') : null;
@@ -474,20 +500,31 @@ test.describe('Rockola Landing — SEO, CWV, Blog, Reseñas y Conversión', () =
     await expect(page.locator('.rk-install-step')).toHaveCount(3);
     await expect(page.locator('.rk-condition')).toHaveCount(4);
     await expect(page.locator('.rk-conditions')).toContainText('75% para tu bar · 25% comisión Rockola');
+    await expect(page.locator('.rk-conditions')).toContainText(
+      'Tu compu actual (Chrome o Edge) y tu cuenta de Mercado Pago. Sin contratos ni permanencia: probás un fin de semana y, si no te convence, lo desactivás en 10 segundos sin deber un peso.'
+    );
+    await expect(page.locator('#instalacion .rk-section-head .rk-lead')).toContainText(
+      'Instalación presencial sin cargo en La Plata y CABA (cupos semanales limitados según agenda presencial). No tenés que configurar nada por tu cuenta.'
+    );
 
     // Cierre: título, subtítulo y teléfono visible
     await expect(page.locator('#contacto .rk-closing-well')).toContainText(
       'Este fin de semana tu música ya puede empezar a facturar.'
+    );
+    await expect(page.locator('#contacto .rk-closing-well')).toContainText(
+      'Sin costo de instalación ni abono fijo. Escribinos por WhatsApp, lo activamos en 2 minutos antes de que abras y este mismo finde probás cuánto genera en tu salón.'
     );
     await expect(page.locator('.rk-closing-phone')).toContainText(
       '+54 9 221 624-8498 · Respuesta directa'
     );
   });
 
-  test('404: sugerencia inteligente detecta ruta /sadaic-duda', async ({ page }) => {
+  test('404: sugerencia inteligente no muestra coincidencias para rutas inexistentes', async ({
+    page,
+  }) => {
     await page.goto('/404.html', { waitUntil: 'networkidle' });
     await page.evaluate(() => {
-      window.history.replaceState({}, '', '/sadaic-duda');
+      window.history.replaceState({}, '', '/pagina-inexistente');
     });
     await expect(page.locator('#smart-suggestion')).toBeHidden();
     await expect(page.locator('h1')).toHaveCount(1);
